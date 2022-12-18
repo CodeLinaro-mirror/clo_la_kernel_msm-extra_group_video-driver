@@ -26,6 +26,7 @@
 #define MAX_QP                  51
 #define DEFAULT_QP              20
 #define MAX_CONSTANT_QUALITY    100
+#define MAX_BITRATE_BOOST       15
 #define MIN_SLICE_BYTE_SIZE     512
 #define MAX_SLICE_BYTE_SIZE       \
 	((MAX_BITRATE) >> 3)
@@ -100,11 +101,11 @@ static struct msm_platform_inst_capability instance_data_khaje[] = {
 	{LOSSLESS_FRAME_WIDTH, ENC, H264|HEVC, 128, 1920, 1, 1920},
 	{SECURE_FRAME_WIDTH, DEC, H264|HEVC|VP9, 96, 1920, 1, 1920},
 	{SECURE_FRAME_WIDTH, ENC, H264|HEVC, 128, 1920, 1, 1920},
-	{FRAME_HEIGHT, DEC, CODECS_ALL, 96, 1088, 1, 1080},
-	{FRAME_HEIGHT, ENC,  H264|HEVC|HEIC, 128, 1088, 1, 1080},
-	{LOSSLESS_FRAME_HEIGHT, ENC, H264|HEVC, 128, 1088, 1, 1080},
-	{SECURE_FRAME_HEIGHT, DEC, H264|HEVC|VP9, 96, 1088, 1, 1080},
-	{SECURE_FRAME_HEIGHT, ENC, H264|HEVC, 128, 1088, 1, 1080},
+	{FRAME_HEIGHT, DEC, CODECS_ALL, 96, 1920, 1, 1080},
+	{FRAME_HEIGHT, ENC,  H264|HEVC|HEIC, 128, 1920, 1, 1080},
+	{LOSSLESS_FRAME_HEIGHT, ENC, H264|HEVC, 128, 1920, 1, 1080},
+	{SECURE_FRAME_HEIGHT, DEC, H264|HEVC|VP9, 96, 1920, 1, 1080},
+	{SECURE_FRAME_HEIGHT, ENC, H264|HEVC, 128, 1920, 1, 1080},
 	{PIX_FMTS, ENC, H264,
 		MSM_VIDC_FMT_NV12,
 		MSM_VIDC_FMT_NV21,
@@ -554,7 +555,8 @@ static struct msm_platform_inst_capability instance_data_khaje[] = {
 		NULL, NULL},
 
 	{BITRATE_BOOST, ENC, H264|HEVC,
-		0, MAX_BITRATE_BOOST, 25, MAX_BITRATE_BOOST,
+		0, MAX_BITRATE_BOOST,
+		MAX_BITRATE_BOOST, MAX_BITRATE_BOOST,
 		V4L2_CID_MPEG_VIDC_QUALITY_BITRATE_BOOST,
 		HFI_PROP_BITRATE_BOOST,
 		CAP_FLAG_OUTPUT_PORT,
@@ -1635,6 +1637,7 @@ static const struct msm_vidc_platform_data khaje_data = {
 	.csc_data.vpe_csc_custom_limit_coeff = vpe_csc_custom_limit_coeff,
 	.ubwc_config = NULL,
 	.bus_bw_nrt = bus_bw_nrt,
+	.vpu_ver = VENUS_VERSION_AR50LT_V1,
 };
 static struct msm_vidc_platform_ops khaje_platform_ops = {
 	.buffer_region = msm_vidc_get_buffer_region_khaje,
