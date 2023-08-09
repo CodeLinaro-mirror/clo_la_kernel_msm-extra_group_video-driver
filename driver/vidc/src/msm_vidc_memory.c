@@ -373,7 +373,7 @@ int msm_vidc_memory_alloc(struct msm_vidc_core *core, struct msm_vidc_alloc *mem
 			return -EINVAL;
 		}
 	} else {
-		if (core->is_non_coherent && mem->type == MSM_VIDC_BUF_QUEUE)
+		if (core->is_non_coherent)
 			heap_name = "qcom,system-uncached";
 		else
 			heap_name = "qcom,system";
@@ -686,17 +686,16 @@ int msm_memory_cache_operations(struct msm_vidc_inst *inst,
 	}
 
 	switch (cache_type) {
-	case MSM_MEM_CACHE_CLEAN:
 	case MSM_MEM_CACHE_CLEAN_INVALIDATE:
 		rc = dma_buf_begin_cpu_access_partial(dbuf, DMA_TO_DEVICE,
 				offset, size);
 		if (rc)
 			break;
-		rc = dma_buf_end_cpu_access_partial(dbuf, DMA_TO_DEVICE,
+		rc = dma_buf_end_cpu_access_partial(dbuf, DMA_FROM_DEVICE,
 				offset, size);
 		break;
 	case MSM_MEM_CACHE_INVALIDATE:
-		rc = dma_buf_begin_cpu_access_partial(dbuf, DMA_TO_DEVICE,
+		rc = dma_buf_begin_cpu_access_partial(dbuf, DMA_FROM_DEVICE,
 				offset, size);
 		if (rc)
 			break;
