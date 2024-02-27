@@ -1,16 +1,35 @@
-load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers", "ddk_uapi_headers")
 
 package(
     default_visibility = [
         "//visibility:public"],
 )
 
-ddk_headers(
-    name = "uapi_headers",
-    hdrs = glob([
+filegroup(
+    name = "video_uapi_headers",
+    srcs = glob([
         "include/uapi/vidc/media/*.h",
     ]),
+)
+
+ddk_headers(
+    name = "uapi_headers",
+    hdrs = [
+        ":video_uapi_headers",
+    ],
     includes = ["include/uapi/vidc"]
+)
+
+ddk_uapi_headers(
+    name = "msm_video_uapi_headers",
+    kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
+    out = "msm-video-uapi-headers.tar.gz",
+    srcs = [
+        ":video_uapi_headers",
+    ],
+    visibility = [
+        "//private/devices/google:__subpackages__",
+    ],
 )
 
 ddk_headers(
